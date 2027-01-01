@@ -185,7 +185,20 @@ class SystemRotationViewModel(application: Application) : AndroidViewModel(appli
     }
 
     private fun shell(command: String): String {
-        val process = Shizuku.newProcess(arrayOf("sh", "-c", command), null, null)
+        // Shizuku 13.1.5 将 newProcess 设为 private；这里通过反射调用它，
+        // 用于执行 settings 命令。API 14 计划移除该方法，因此依赖版本已固定。
+        val method = Shizuku::class.java.getDeclaredMethod(
+            "newProcess",
+            Array<String>::class.java,
+            Array<String>::class.java,
+            String::class.java,
+        ).apply { isAccessible = true }
+        val process = method.invoke(
+            null,
+            arrayOf("sh", "-c", command),
+            null,
+            null,
+        ) as Process
         val stdout = process.inputStream.bufferedReader().use { it.readText() }
         val stderr = process.errorStream.bufferedReader().use { it.readText() }
         val exitCode = process.waitFor()

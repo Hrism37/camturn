@@ -289,7 +289,7 @@ private fun CameraScreen() {
                                 runCatching { temp.delete() }
                                 snackbarHostState.currentSnackbarData?.dismiss()
                                 snackbarHostState.showSnackbar(
-                                    "保存失败：${error.message ?: "未知错误"}",
+                                    "保存失败：${error?.message ?: "未知错误"}",
                                 )
                             }
                         }
