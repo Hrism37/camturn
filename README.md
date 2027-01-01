@@ -26,7 +26,7 @@
 - **显示方向锁定**：0° / 90° / 180° / 270° 四个方向，一键恢复系统自动旋转。
 - **悬浮窗控制面板**：授予“显示在其他应用上层”后可开启；面板可拖动、可关闭，带常驻通知；不遮挡时不会挡住其它应用操作。
 - **状态透明**：Shizuku 未安装 / 未运行 / 未授权 / 版本旧 / 已连接，每种状态都有说明和对应动作；Shizuku 执行失败会显示真实错误，不伪装成功。
-- **轻量**：只依赖 Shizuku API 与 Provider，不使用 CameraX、Compose 或 AndroidX UI；没有网络权限、没有统计、没有账号、没有广告。
+- **轻量**：APK 约 2.6 MB。只依赖 Shizuku API 与 Provider，不使用 CameraX、Compose 或 AndroidX UI；没有网络权限、没有统计、没有账号、没有广告。
 - **界面**：暖色 Material 3 风格语义色，跟随系统深 / 浅色主题；一屏一个主操作「旋转 90°」；触控目标至少 48dp；支持较大字号时按钮自动纵向排列。
 - **云端构建**：不在本机编译。GitHub Actions 构建 debug APK；每天北京时间 02:00 自动重新构建一次，也支持手动触发和打 `v*` 标签自动发布 Release。
 
@@ -34,7 +34,7 @@
 
 当前版本：**v1.1.0**。
 
-1. **Release（推荐）**：[Releases](https://github.com/Hrism37/camturn/releases) 下载 `CamTurn-1.1.0-debug.apk`。
+1. **Release（推荐）**：[下载 CamTurn-1.1.0-debug.apk](https://github.com/Hrism37/camturn/releases/download/v1.1.0/CamTurn-1.1.0-debug.apk)（约 2.6 MB）。
 2. **Actions 产物**：打开 [Android CI](https://github.com/Hrism37/camturn/actions/workflows/android.yml)，选择最新一次运行，在 Artifacts 中下载 `CamTurn-debug-apk`。
 3. **手动构建**：在 Actions 页面点 `Run workflow`，等待完成后下载产物。
 
