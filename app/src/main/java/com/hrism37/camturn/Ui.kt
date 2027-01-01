@@ -18,11 +18,9 @@ internal enum class ButtonStyle { PRIMARY, TONAL, OUTLINE, TEXT }
 internal fun Context.dp(value: Int): Int =
     (value * resources.displayMetrics.density + 0.5f).toInt()
 
-/** The platform View setter is hidden; expose button semantics through a delegate. */
-internal fun View.asAccessibilityButton() {
-    accessibilityDelegate = object : View.AccessibilityDelegate() {
-        override fun getAccessibilityClassName(host: View): CharSequence = Button::class.java.name
-    }
+/** Clickable text styled as a button; TalkBack announces it as a button. */
+internal class ButtonLikeTextView(context: Context) : TextView(context) {
+    override fun getAccessibilityClassName(): CharSequence = Button::class.java.name
 }
 
 private fun Context.sans(medium: Boolean): Typeface =
@@ -41,7 +39,7 @@ internal fun Context.textView(
     includeFontPadding = false
 }
 
-internal fun Context.button(text: String, style: ButtonStyle): TextView = TextView(this).apply {
+internal fun Context.button(text: String, style: ButtonStyle): TextView = ButtonLikeTextView(this).apply {
     this.text = text
     textSize = if (style == ButtonStyle.TEXT) 14f else 15f
     typeface = sans(true)
@@ -49,7 +47,6 @@ internal fun Context.button(text: String, style: ButtonStyle): TextView = TextVi
     includeFontPadding = false
     isClickable = true
     isFocusable = true
-    asAccessibilityButton()
     minimumHeight = dp(if (style == ButtonStyle.TEXT) 48 else 52)
     minimumWidth = dp(if (style == ButtonStyle.TEXT) 0 else 132)
     applyButtonStyle(style)

@@ -156,13 +156,12 @@ class FloatingPanel(context: Context) : LinearLayout(context) {
             orientation = HORIZONTAL
         }
         for (i in 0..3) {
-            val button = TextView(context).apply {
+            val button = ButtonLikeTextView(context).apply {
                 text = "${i * 90}°"
                 textSize = 14f
                 gravity = Gravity.CENTER
                 isClickable = true
                 isFocusable = true
-                asAccessibilityButton()
                 minHeight = dp(48)
                 setPadding(0, 0, 0, 0)
                 setOnClickListener { onRotate?.invoke(i) }
@@ -177,13 +176,12 @@ class FloatingPanel(context: Context) : LinearLayout(context) {
         }
         addView(directionRow, LayoutParams(MATCH, WRAP).apply { topMargin = dp(6) })
 
-        autoButton = TextView(context).apply {
+        autoButton = ButtonLikeTextView(context).apply {
             text = "自动旋转"
             textSize = 14f
             gravity = Gravity.CENTER
             isClickable = true
             isFocusable = true
-            asAccessibilityButton()
             minHeight = dp(48)
             setPadding(dp(12), 0, dp(12), 0)
             setOnClickListener { onAuto?.invoke() }
