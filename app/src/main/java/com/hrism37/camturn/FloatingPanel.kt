@@ -61,7 +61,7 @@ class FloatingPanel(context: Context) : LinearLayout(context) {
                 text = "显示方向"
                 textSize = 13f
                 setTextColor(context.getColor(R.color.on_surface))
-                setTypeface(typeface, android.graphics.Typeface.DEFAULT_BOLD)
+                setTypeface(typeface, android.graphics.Typeface.BOLD)
             },
             LayoutParams(0, WRAP, 1f).apply { marginStart = dp(2) },
         )
@@ -121,7 +121,7 @@ class FloatingPanel(context: Context) : LinearLayout(context) {
             text = "0°"
             textSize = 26f
             setTextColor(context.getColor(R.color.on_surface))
-            setTypeface(typeface, android.graphics.Typeface.DEFAULT_BOLD)
+            setTypeface(typeface, android.graphics.Typeface.BOLD)
             fontFeatureSettings = "tnum"
         }
         lockText = TextView(context).apply {
@@ -162,7 +162,7 @@ class FloatingPanel(context: Context) : LinearLayout(context) {
                 gravity = Gravity.CENTER
                 isClickable = true
                 isFocusable = true
-                accessibilityClassName = "android.widget.Button"
+                setAccessibilityClassName("android.widget.Button")
                 minHeight = dp(48)
                 setPadding(0, 0, 0, 0)
                 setOnClickListener { onRotate?.invoke(i) }
@@ -183,7 +183,7 @@ class FloatingPanel(context: Context) : LinearLayout(context) {
             gravity = Gravity.CENTER
             isClickable = true
             isFocusable = true
-            accessibilityClassName = "android.widget.Button"
+            setAccessibilityClassName("android.widget.Button")
             minHeight = dp(48)
             setPadding(dp(12), 0, dp(12), 0)
             setOnClickListener { onAuto?.invoke() }

@@ -42,7 +42,7 @@ internal fun Context.button(text: String, style: ButtonStyle): TextView = TextVi
     includeFontPadding = false
     isClickable = true
     isFocusable = true
-    accessibilityClassName = Button::class.java.name
+    setAccessibilityClassName(Button::class.java.name)
     minimumHeight = dp(if (style == ButtonStyle.TEXT) 48 else 52)
     minimumWidth = dp(if (style == ButtonStyle.TEXT) 0 else 132)
     applyButtonStyle(style)

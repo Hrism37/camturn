@@ -141,7 +141,7 @@ class MainActivity : Activity() {
                 gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
             },
         )
-        scroll.addView(wrapper, ScrollView.LayoutParams(MATCH, WRAP))
+        scroll.addView(wrapper, FrameLayout.LayoutParams(MATCH, WRAP))
         applyInsetsPadding(scroll)
 
         content.addView(
@@ -506,7 +506,7 @@ class MainActivity : Activity() {
                 shizukuActionRow.visibility = View.VISIBLE
                 shizukuActionBtn.visibility = View.VISIBLE
                 shizukuActionBtn.text = "允许 Shizuku 权限"
-                applyButtonStyle(shizukuActionBtn, ButtonStyle.TONAL)
+                shizukuActionBtn.applyButtonStyle(ButtonStyle.TONAL)
                 shizukuActionBtn.setOnClickListener {
                     RotationController.requestPermission()
                     setFeedback("请在 Shizuku 弹窗中允许授权", false)
@@ -518,7 +518,7 @@ class MainActivity : Activity() {
                 shizukuActionRow.visibility = View.VISIBLE
                 shizukuActionBtn.visibility = View.VISIBLE
                 shizukuActionBtn.text = "打开 Shizuku"
-                applyButtonStyle(shizukuActionBtn, ButtonStyle.TONAL)
+                shizukuActionBtn.applyButtonStyle(ButtonStyle.TONAL)
                 shizukuActionBtn.setOnClickListener { openShizukuOrFallback() }
                 shizukuOpenBtn.visibility = View.GONE
             }
@@ -526,7 +526,7 @@ class MainActivity : Activity() {
                 shizukuActionRow.visibility = View.VISIBLE
                 shizukuActionBtn.visibility = View.VISIBLE
                 shizukuActionBtn.text = "查看安装指南"
-                applyButtonStyle(shizukuActionBtn, ButtonStyle.TONAL)
+                shizukuActionBtn.applyButtonStyle(ButtonStyle.TONAL)
                 shizukuActionBtn.setOnClickListener { openSetupOrFeedback() }
                 shizukuOpenBtn.visibility = View.GONE
             }
@@ -534,7 +534,7 @@ class MainActivity : Activity() {
                 shizukuActionRow.visibility = View.VISIBLE
                 shizukuActionBtn.visibility = View.VISIBLE
                 shizukuActionBtn.text = "打开 Shizuku"
-                applyButtonStyle(shizukuActionBtn, ButtonStyle.TONAL)
+                shizukuActionBtn.applyButtonStyle(ButtonStyle.TONAL)
                 shizukuActionBtn.setOnClickListener { openShizukuOrFallback() }
                 shizukuOpenBtn.visibility = View.GONE
             }
@@ -559,12 +559,12 @@ class MainActivity : Activity() {
         when {
             running -> {
                 overlayActionBtn.text = "关闭悬浮窗"
-                applyButtonStyle(overlayActionBtn, ButtonStyle.OUTLINE)
+                overlayActionBtn.applyButtonStyle(ButtonStyle.OUTLINE)
                 overlayActionBtn.setOnClickListener { stopOverlay() }
             }
             !canDraw -> {
                 overlayActionBtn.text = "授予悬浮窗权限"
-                applyButtonStyle(overlayActionBtn, ButtonStyle.TONAL)
+                overlayActionBtn.applyButtonStyle(ButtonStyle.TONAL)
                 overlayActionBtn.setOnClickListener {
                     setFeedback("请允许「显示在其他应用上层」，返回后再开启", false)
                     requestOverlayPermission()
@@ -572,7 +572,7 @@ class MainActivity : Activity() {
             }
             else -> {
                 overlayActionBtn.text = "开启悬浮窗"
-                applyButtonStyle(overlayActionBtn, ButtonStyle.TONAL)
+                overlayActionBtn.applyButtonStyle(ButtonStyle.TONAL)
                 overlayActionBtn.setOnClickListener { startOverlay() }
             }
         }
