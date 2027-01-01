@@ -18,6 +18,13 @@ internal enum class ButtonStyle { PRIMARY, TONAL, OUTLINE, TEXT }
 internal fun Context.dp(value: Int): Int =
     (value * resources.displayMetrics.density + 0.5f).toInt()
 
+/** The platform View setter is hidden; expose button semantics through a delegate. */
+internal fun View.asAccessibilityButton() {
+    accessibilityDelegate = object : View.AccessibilityDelegate() {
+        override fun getAccessibilityClassName(host: View): CharSequence = Button::class.java.name
+    }
+}
+
 private fun Context.sans(medium: Boolean): Typeface =
     Typeface.create(if (medium) "sans-serif-medium" else "sans-serif", Typeface.NORMAL)
 
@@ -42,7 +49,7 @@ internal fun Context.button(text: String, style: ButtonStyle): TextView = TextVi
     includeFontPadding = false
     isClickable = true
     isFocusable = true
-    setAccessibilityClassName(Button::class.java.name)
+    asAccessibilityButton()
     minimumHeight = dp(if (style == ButtonStyle.TEXT) 48 else 52)
     minimumWidth = dp(if (style == ButtonStyle.TEXT) 0 else 132)
     applyButtonStyle(style)

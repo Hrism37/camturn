@@ -162,7 +162,7 @@ class FloatingPanel(context: Context) : LinearLayout(context) {
                 gravity = Gravity.CENTER
                 isClickable = true
                 isFocusable = true
-                setAccessibilityClassName("android.widget.Button")
+                asAccessibilityButton()
                 minHeight = dp(48)
                 setPadding(0, 0, 0, 0)
                 setOnClickListener { onRotate?.invoke(i) }
@@ -183,7 +183,7 @@ class FloatingPanel(context: Context) : LinearLayout(context) {
             gravity = Gravity.CENTER
             isClickable = true
             isFocusable = true
-            setAccessibilityClassName("android.widget.Button")
+            asAccessibilityButton()
             minHeight = dp(48)
             setPadding(dp(12), 0, dp(12), 0)
             setOnClickListener { onAuto?.invoke() }
