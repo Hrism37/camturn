@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">旋镜</string>
+    <string name="notification_channel_name">显示方向悬浮窗</string>
+    <string name="notification_channel_description">显示正在运行的显示方向控制面板</string>
+    <string name="notification_title">旋镜悬浮窗</string>
+    <string name="notification_text">拖动面板，随时调整显示方向</string>
+    <string name="notification_close">关闭</string>
 </resources>

@@ -1,4 +1,25 @@
 <resources>
-    <color name="cam_turn_background">#FCF9F2</color>
+    <color name="background">#FCF9F2</color>
+    <color name="surface_container_low">#F7F3EA</color>
+    <color name="surface_container">#F1EDE4</color>
+    <color name="surface_container_high">#EBE7DE</color>
+    <color name="on_background">#1F1B10</color>
+    <color name="on_surface">#1F1B10</color>
+    <color name="on_surface_variant">#51473A</color>
+    <color name="outline">#85796A</color>
+    <color name="outline_variant">#D6CBBB</color>
+    <color name="primary">#7A5F00</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_container">#FFDF9E</color>
+    <color name="on_primary_container">#261A00</color>
+    <color name="tertiary">#2F665A</color>
+    <color name="on_tertiary">#FFFFFF</color>
+    <color name="tertiary_container">#B2ECDD</color>
+    <color name="on_tertiary_container">#00201A</color>
+    <color name="error">#BA1A1A</color>
+    <color name="on_error">#FFFFFF</color>
+    <color name="ripple_primary">#1F7A5F00</color>
+    <color name="ripple_on_primary">#33FFFFFF</color>
+    <color name="overlay_panel">#F2EBE7DE</color>
     <color name="ic_launcher_background">#14171A</color>
 </resources>
